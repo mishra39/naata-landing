@@ -95,6 +95,71 @@ document.addEventListener('click', e => {
 $('.survey__close', card).addEventListener('click', closeSurvey);
 card.addEventListener('keydown', e => { if (e.key === 'Escape' && card.classList.contains('is-open')) closeSurvey(); });
 
+// ---- the survey speaks to whoever is answering: a parent who visits, or a son or daughter they visit
+const roleText = $$('[data-parent]', card);
+roleText.forEach(el => { el.dataset.neither = el.textContent; });
+card.addEventListener('change', e => {
+  if (e.target.name === 'role') roleText.forEach(el => { el.textContent = el.dataset[e.target.value]; });
+});
+
+// ---- country fields: type to filter every country (names from the browser), arrows and Enter to pick
+const CODES = 'AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW';
+const ALSO = { US: 'usa,us,america,united states of america', GB: 'uk,britain,great britain,england,scotland,wales', AE: 'uae,dubai,emirates', KR: 'korea', NL: 'holland', TR: 'turkey', CZ: 'czech republic', CI: 'ivory coast', MM: 'burma', SZ: 'swaziland', MK: 'macedonia', CD: 'drc', HK: 'hong kong' };
+const fold = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+const regions = new Intl.DisplayNames(['en'], { type: 'region' });
+const COUNTRIES = CODES.split(' ').map(c => { const name = regions.of(c); return { name, key: fold(`${name} ${(ALSO[c] || '').replaceAll(',', ' ')}`), also: (ALSO[c] || '').split(',') }; })
+  .sort((a, b) => a.name.localeCompare(b.name));
+const findCountries = q => {
+  q = fold(q);
+  if (!q) return [];
+  const rank = c => c.key.startsWith(q) ? 0 : c.key.split(/[\s(),.-]+/).some(w => w.startsWith(q)) ? 1 : c.key.includes(q) ? 2 : 3;
+  return COUNTRIES.map(c => [rank(c), c]).filter(([r]) => r < 3).sort((a, b) => a[0] - b[0]).slice(0, 6).map(([, c]) => c);
+};
+// a typed name or nickname ("uk", "usa", "turkey") that means exactly one country
+const exact = v => { const f = fold(v); return COUNTRIES.find(c => fold(c.name) === f || c.also.includes(f) && f.length > 1); };
+
+$$('#s-home, #s-visit', card).forEach(input => {
+  const list = document.createElement('ul');
+  list.id = `${input.id}-list`; list.className = 'combo'; list.setAttribute('role', 'listbox'); list.hidden = true;
+  input.after(list);
+  Object.entries({ role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': list.id }).forEach(([k, v]) => input.setAttribute(k, v));
+  let items = [], active = -1;
+  const calm = () => { input.removeAttribute('aria-invalid'); document.getElementById(input.getAttribute('aria-describedby')).hidden = true; };
+  const check = () => input.setCustomValidity(exact(input.value) ? '' : 'Pick a country from the list.');
+  const show = i => {
+    active = i;
+    [...list.children].forEach((li, k) => li.setAttribute('aria-selected', String(k === i)));
+    if (i >= 0) { input.setAttribute('aria-activedescendant', list.children[i].id); list.children[i].scrollIntoView({ block: 'nearest' }); }
+    else input.removeAttribute('aria-activedescendant');
+  };
+  const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); show(-1); };
+  const pick = c => {
+    input.value = c.name; check(); close(); calm();
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  const open = () => {
+    items = findCountries(input.value);
+    list.replaceChildren(...items.map((c, k) => { const li = document.createElement('li'); li.id = `${list.id}-${k}`; li.textContent = c.name; li.setAttribute('role', 'option'); return li; }));
+    const on = items.length > 0 && !(items.length === 1 && items[0].name === input.value);
+    list.hidden = !on; input.setAttribute('aria-expanded', String(on)); show(on ? 0 : -1);
+  };
+  input.addEventListener('input', e => { if (e.isTrusted) { check(); calm(); open(); } });
+  input.addEventListener('keydown', e => {
+    if (list.hidden) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); show((active + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length); }
+    else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); e.stopPropagation(); pick(items[active]); }
+    else if (e.key === 'Escape') { e.stopPropagation(); close(); }
+  });
+  list.addEventListener('pointerdown', e => e.preventDefault()); // keep focus in the field while choosing
+  list.addEventListener('click', e => { const li = e.target.closest('li'); if (li) pick(items[[...list.children].indexOf(li)]); });
+  input.addEventListener('blur', () => {
+    close();
+    const c = exact(input.value) || (items.length === 1 && input.value.trim() ? items[0] : null);
+    if (c && c.name !== input.value) pick(c);
+  });
+  check();
+});
+
 // ---- the survey: one question at a time, Back and Next under it; a bar fills for each question answered
 const form = $('.survey-form'), qs = $$('.q', form);
 const back = $('.back', form), next = $('.next', form), send = $('.send', form);

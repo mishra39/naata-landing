@@ -124,16 +124,16 @@
             <p class="field__error q__err" id="q1-err" hidden>Pick the one that fits best.</p>
           </fieldset>
 
-          <fieldset class="q"><legend>Where is home, and where do the visits go?</legend>
-            <div class="field"><label for="s-home">Home country</label>
-              <input id="s-home" name="home_country" list="countries" autocomplete="off" required aria-describedby="s-home-err">
-              <p class="field__error" id="s-home-err" hidden>Write the home country.</p></div>
-            <div class="field"><label for="s-visit">Country of the visits</label>
-              <input id="s-visit" name="visit_country" list="countries" autocomplete="off" required aria-describedby="s-visit-err">
-              <p class="field__error" id="s-visit-err" hidden>Write the country the visits go to.</p></div>
+          <fieldset class="q"><legend data-parent="Where is home, and which country do you visit?" data-child="Where are your parents from, and where do you live?">Where is home, and where do the visits go?</legend>
+            <div class="field"><label for="s-home" data-parent="Your home country" data-child="Your parents' home country">Home country</label>
+              <input id="s-home" name="home_country" autocomplete="off" required aria-describedby="s-home-err">
+              <p class="field__error" id="s-home-err" hidden>Pick a country from the list.</p></div>
+            <div class="field"><label for="s-visit" data-parent="The country you visit" data-child="The country you live in">Country of the visits</label>
+              <input id="s-visit" name="visit_country" autocomplete="off" required aria-describedby="s-visit-err">
+              <p class="field__error" id="s-visit-err" hidden>Pick a country from the list.</p></div>
           </fieldset>
 
-          <fieldset class="q" aria-describedby="q3-err"><legend>How long does a visit usually last?</legend>
+          <fieldset class="q" aria-describedby="q3-err"><legend data-parent="How long do you usually stay?" data-child="How long do your parents usually stay?">How long does a visit usually last?</legend>
             <div class="opts-2">
               <label class="opt"><input type="radio" name="visit_length" value="under_1m" required> Under a month</label>
               <label class="opt"><input type="radio" name="visit_length" value="1_3m"> 1 to 3 months</label>
@@ -143,21 +143,21 @@
             <p class="field__error q__err" id="q3-err" hidden>Pick how long a visit lasts.</p>
           </fieldset>
 
-          <fieldset class="q" aria-describedby="q4-err"><legend>While the children work, how often are the days quiet or lonely?</legend>
+          <fieldset class="q" aria-describedby="q4-err"><legend data-parent="While your children are at work, how often are your days quiet or lonely?" data-child="While you're at work, how often are your parents' days quiet or lonely?">While the children work, how often are the days quiet or lonely?</legend>
             <label class="opt"><input type="radio" name="quiet_days" value="often" required> Often</label>
             <label class="opt"><input type="radio" name="quiet_days" value="sometimes"> Sometimes</label>
             <label class="opt"><input type="radio" name="quiet_days" value="rarely"> Rarely</label>
             <p class="field__error q__err" id="q4-err" hidden>Pick one answer.</p>
           </fieldset>
 
-          <fieldset class="q" aria-describedby="q5-err"><legend>Would it help to meet people from home who live nearby?</legend>
+          <fieldset class="q" aria-describedby="q5-err"><legend data-parent="Would it help you to meet people from home who live nearby?" data-child="Would it help your parents to meet people from home who live nearby?">Would it help to meet people from home who live nearby?</legend>
             <label class="opt"><input type="radio" name="meet_people" value="a_lot" required> A lot</label>
             <label class="opt"><input type="radio" name="meet_people" value="a_little"> A little</label>
             <label class="opt"><input type="radio" name="meet_people" value="not_really"> Not really</label>
             <p class="field__error q__err" id="q5-err" hidden>Pick one answer.</p>
           </fieldset>
 
-          <fieldset class="q"><legend>What would make a new place feel more like home?</legend>
+          <fieldset class="q"><legend data-parent="What would make the country you visit feel more like home?" data-child="What would make your country feel more like home for your parents?">What would make a new place feel more like home?</legend>
             <div class="field"><label for="s-home-feel">In a few words (optional)</label>
               <textarea id="s-home-feel" name="feels_like_home" rows="4" maxlength="500"></textarea></div>
           </fieldset>
@@ -192,15 +192,6 @@
   </section>
 </main>
 
-<datalist id="countries">
-  <option>India</option><option>Pakistan</option><option>Bangladesh</option><option>Sri Lanka</option><option>Nepal</option>
-  <option>China</option><option>Philippines</option><option>Vietnam</option><option>Indonesia</option><option>Japan</option><option>South Korea</option>
-  <option>Mexico</option><option>Brazil</option><option>Colombia</option><option>Nigeria</option><option>Kenya</option><option>Egypt</option>
-  <option>Turkey</option><option>Iran</option><option>Russia</option><option>Ukraine</option><option>Poland</option>
-  <option>United States</option><option>Canada</option><option>United Kingdom</option><option>Ireland</option><option>Germany</option>
-  <option>France</option><option>Netherlands</option><option>Italy</option><option>Spain</option><option>Portugal</option><option>Sweden</option>
-  <option>Australia</option><option>New Zealand</option><option>Singapore</option><option>United Arab Emirates</option><option>Saudi Arabia</option>
-</datalist>
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
