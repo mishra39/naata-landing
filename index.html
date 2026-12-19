@@ -1,0 +1,209 @@
+<!doctype html>
+<!-- Naata teaser, round 2 (2026-12-18). kind software; palette "Marigold night" through start.mjs brand
+     (deep teal night #0c1a1e, cream ink #fbf2e2, marigold action #ffb23e, terracotta #f06a45 in the one
+     gradient): lamplight on a night sky, warm without going brown. Type: fraunces pairing (Fraunces display,
+     Figtree text; a serif display with a humanist sans, as the reference build advises), self-hosted, static
+     instances. Effect: dotted-globe (mounted by page.js so it stays live on phones). Moment: cursor-spotlight,
+     styled as a lantern over the globe. One screen: the invite field and the survey are both on it, no clicks
+     to reach either. Everything about the app stays under wraps. -->
+<html lang="en" data-type="software" data-radius="round" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Naata: invite only, opening slowly</title>
+<meta name="description" content="Something warm for families who live far apart. Request an invite or take a one-minute survey.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Naata: invite only, opening slowly">
+<meta property="og:description" content="Something warm for families who live far apart.">
+<meta property="og:image" content="https://mishra39.github.io/naata-landing/share.jpg">
+<meta property="og:url" content="https://mishra39.github.io/naata-landing/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0c1a1e">
+<link rel="canonical" href="https://mishra39.github.io/naata-landing/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preload" href="assets/fonts/fraunces-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+@font-face { font-family: "Fraunces"; src: url(assets/fonts/fraunces-400.woff2) format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url(assets/fonts/fraunces-400-italic.woff2) format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(assets/fonts/figtree-var.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
+:root {
+  --p-bg: #0c1a1e; --p-surface: #14272c; --p-ink: #fbf2e2; --p-muted: #a8bab5;
+  --p-accent: #ffb23e; --p-accent-ink: #0c1a1e; --p-action: #ffb23e; --p-action-ink: #0c1a1e;
+  --p-inv-bg: #fbf2e2; --p-inv-surface: #e8e1d3; --p-inv-ink: #0c1a1e; --p-inv-muted: #5d6361;
+  --p-inv-accent: #0c1a1e; --p-inv-accent-ink: #fbf2e2; --p-inv-action: #0c1a1e; --p-inv-action-ink: #fbf2e2;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.028em;
+  --ly-scale: 0.9;
+  --lamp: #ffd08a;
+  --clay: #f06a45;
+  --grad: linear-gradient(120deg, #ffc65c, #ff9a3c 55%, #f06a45);
+  --mo-light: #ffb23e30;
+}
+</style>
+<link rel="stylesheet" href="page.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js','js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/effects/fx.js">
+<link rel="modulepreload" href="assets/effects/dotted-globe/effect.js">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top" aria-label="Naata, back to the top">
+      <span class="logo-orb" aria-hidden="true"><img class="logo" src="favicon.png" alt="" width="32" height="32"></span>
+      <span class="logo-word" aria-hidden="true"><span>N</span><span>a</span><span>a</span><span>t</span><span>a</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#survey" data-open-survey>The survey</a></div>
+      <div class="nav__item"><a class="nav__link" href="privacy.html">Privacy</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary btn--sm" href="#i-email" data-focus-invite>Request an invite</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero lantern" data-enter aria-labelledby="hero-h" data-moment="cursor-spotlight" data-moment-opts='{"rest":[0.56,0.45],"radius":360,"grid":true}'>
+    <div class="globe" aria-hidden="true"><div class="gather"></div></div>
+    <div class="wrap stage">
+
+      <div class="intro">
+        <p class="eyebrow">Invite only <span aria-hidden="true">·</span> Opening slowly</p>
+        <h1 id="hero-h">A table with room for <em>you</em>.</h1>
+        <p class="t-lead">Something warm is on its way for families who live far apart. Leave your email and we'll keep you a seat.</p>
+
+        <form class="form invite-form" action="mailto:hello@naata.example" method="post" enctype="text/plain" data-endpoint="https://lnsmihckoqefmspdvypc.supabase.co/functions/v1/landing-form" data-kind="invite"
+              data-sent="You're on the list. We'll email you when your seat opens." data-failed="Not sent. Please try again in a little while; your words are still here." novalidate>
+          <input type="hidden" name="kind" value="invite">
+          <div class="trap" aria-hidden="true"><label for="i-site">Website</label><input id="i-site" name="website" tabindex="-1" autocomplete="off"></div>
+          <div class="field"><label for="i-email">Your email</label>
+            <div class="pill-field">
+              <input id="i-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required aria-describedby="i-email-err">
+              <button class="btn btn--primary" type="submit">Request an invite</button>
+            </div>
+            <p class="field__error" id="i-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+          <p class="form__status" role="status" data-form-status></p>
+          <p class="t-small muted">One email when your invite is ready. <a class="link" href="privacy.html">How we keep it</a></p>
+        </form>
+      </div>
+
+      <aside class="survey" id="survey" aria-labelledby="s-h">
+        <div class="survey__head">
+          <p class="survey__title" id="s-h">The 1-minute survey</p>
+          <p class="survey__count"><span class="n">01</span> / 06</p>
+          <button class="survey__close" type="button" aria-label="Close the survey"><span aria-hidden="true">&times;</span></button>
+        </div>
+        <ol class="survey__dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+        <div class="survey__intro">
+          <p class="survey__pitch">Six quick questions, no name and no email. Your answers decide what we build first.</p>
+          <button class="btn btn--primary survey__open" type="button" data-open-survey aria-expanded="false" aria-controls="survey-body">Take the 1-minute survey</button>
+        </div>
+        <div class="survey__body" id="survey-body" hidden>
+        <form class="form survey-form" action="mailto:hello@naata.example" method="post" enctype="text/plain" data-endpoint="https://lnsmihckoqefmspdvypc.supabase.co/functions/v1/landing-form" data-kind="survey"
+              data-sent="Thank you. Your answers are in." data-failed="Not sent. Please try again in a little while; your words are still here." novalidate>
+          <input type="hidden" name="kind" value="survey">
+          <div class="trap" aria-hidden="true"><label for="s-site">Website</label><input id="s-site" name="website" tabindex="-1" autocomplete="off"></div>
+
+          <fieldset class="q is-on" aria-describedby="q1-err"><legend>Which fits you best?</legend>
+            <label class="opt"><input type="radio" name="role" value="parent" required> A parent who visits children abroad</label>
+            <label class="opt"><input type="radio" name="role" value="child"> A son or daughter whose parents visit</label>
+            <label class="opt"><input type="radio" name="role" value="neither"> Neither</label>
+            <p class="field__error q__err" id="q1-err" hidden>Pick the one that fits best.</p>
+          </fieldset>
+
+          <fieldset class="q"><legend>Where is home, and where do the visits go?</legend>
+            <div class="field"><label for="s-home">Home country</label>
+              <input id="s-home" name="home_country" list="countries" autocomplete="off" required aria-describedby="s-home-err">
+              <p class="field__error" id="s-home-err" hidden>Write the home country.</p></div>
+            <div class="field"><label for="s-visit">Country of the visits</label>
+              <input id="s-visit" name="visit_country" list="countries" autocomplete="off" required aria-describedby="s-visit-err">
+              <p class="field__error" id="s-visit-err" hidden>Write the country the visits go to.</p></div>
+          </fieldset>
+
+          <fieldset class="q" aria-describedby="q3-err"><legend>How long does a visit usually last?</legend>
+            <div class="opts-2">
+              <label class="opt"><input type="radio" name="visit_length" value="under_1m" required> Under a month</label>
+              <label class="opt"><input type="radio" name="visit_length" value="1_3m"> 1 to 3 months</label>
+              <label class="opt"><input type="radio" name="visit_length" value="3_6m"> 3 to 6 months</label>
+              <label class="opt"><input type="radio" name="visit_length" value="over_6m"> Longer</label>
+            </div>
+            <p class="field__error q__err" id="q3-err" hidden>Pick how long a visit lasts.</p>
+          </fieldset>
+
+          <fieldset class="q" aria-describedby="q4-err"><legend>While the children work, how often are the days quiet or lonely?</legend>
+            <label class="opt"><input type="radio" name="quiet_days" value="often" required> Often</label>
+            <label class="opt"><input type="radio" name="quiet_days" value="sometimes"> Sometimes</label>
+            <label class="opt"><input type="radio" name="quiet_days" value="rarely"> Rarely</label>
+            <p class="field__error q__err" id="q4-err" hidden>Pick one answer.</p>
+          </fieldset>
+
+          <fieldset class="q" aria-describedby="q5-err"><legend>Would it help to meet people from home who live nearby?</legend>
+            <label class="opt"><input type="radio" name="meet_people" value="a_lot" required> A lot</label>
+            <label class="opt"><input type="radio" name="meet_people" value="a_little"> A little</label>
+            <label class="opt"><input type="radio" name="meet_people" value="not_really"> Not really</label>
+            <p class="field__error q__err" id="q5-err" hidden>Pick one answer.</p>
+          </fieldset>
+
+          <fieldset class="q"><legend>What would make a new place feel more like home?</legend>
+            <div class="field"><label for="s-home-feel">In a few words (optional)</label>
+              <textarea id="s-home-feel" name="feels_like_home" rows="4" maxlength="500"></textarea></div>
+          </fieldset>
+
+          <div class="survey__nav">
+            <button class="btn btn--secondary back" type="button" hidden>Back</button>
+            <button class="btn btn--primary next" type="button">Next question</button>
+            <button class="btn btn--primary send" type="submit" hidden>Send answers</button>
+          </div>
+          <div class="survey__done" hidden>
+            <p class="done__h">Your answers lit a lamp on the globe.</p>
+            <a class="btn btn--secondary" href="#i-email" data-focus-invite>Request an invite</a>
+          </div>
+          <p class="form__status" role="status" data-form-status></p>
+          <p class="t-small muted">No name or email in the survey.</p>
+        </form>
+        </div>
+      </aside>
+
+      <footer class="hero-foot">
+        <span>&copy; 2026 Naata</span>
+        <a class="link" href="privacy.html">Privacy</a>
+        <nav class="socials" aria-label="Naata on social media">
+          <!-- stand-ins: point these at the real Naata accounts once they exist -->
+          <a class="social" href="https://www.instagram.com/" rel="noopener" target="_blank"><i class="ic-instagram" aria-hidden="true"></i><span class="sr-only">Instagram</span></a>
+          <a class="social" href="https://x.com/" rel="noopener" target="_blank"><i class="ic-x" aria-hidden="true"></i><span class="sr-only">X</span></a>
+          <a class="social" href="https://www.linkedin.com/" rel="noopener" target="_blank"><i class="ic-linkedin" aria-hidden="true"></i><span class="sr-only">LinkedIn</span></a>
+        </nav>
+        <button class="motion-toggle" type="button" aria-pressed="false" data-pause>Pause motion</button>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<datalist id="countries">
+  <option>India</option><option>Pakistan</option><option>Bangladesh</option><option>Sri Lanka</option><option>Nepal</option>
+  <option>China</option><option>Philippines</option><option>Vietnam</option><option>Indonesia</option><option>Japan</option><option>South Korea</option>
+  <option>Mexico</option><option>Brazil</option><option>Colombia</option><option>Nigeria</option><option>Kenya</option><option>Egypt</option>
+  <option>Turkey</option><option>Iran</option><option>Russia</option><option>Ukraine</option><option>Poland</option>
+  <option>United States</option><option>Canada</option><option>United Kingdom</option><option>Ireland</option><option>Germany</option>
+  <option>France</option><option>Netherlands</option><option>Italy</option><option>Spain</option><option>Portugal</option><option>Sweden</option>
+  <option>Australia</option><option>New Zealand</option><option>Singapore</option><option>United Arab Emirates</option><option>Saudi Arabia</option>
+</datalist>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="page.js"></script>
+</body>
+</html>

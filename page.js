@@ -1,0 +1,173 @@
+// Naata teaser: the live globe, the lantern lights that answer each press, and the survey's steps.
+// Sending, field errors and the status lines are system.js's (the kit's form recipe).
+import fx from './assets/effects/fx.js';
+
+const html = document.documentElement;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const hero = $('.lantern'), globeEl = $('.globe'), ring = $('.gather');
+
+// mounted here, not by system.js, so the globe stays live on phones too (the brief asks for a live background).
+// The host is square, so the effect centres the globe in it (its narrow layout with the calm spot at the bottom edge).
+const GLOBE = { speed: 4, size: 0.8, arcs: 3, glow: 0.8, tilt: 18, sea: 0.22, back: 0.16, calm: 0, calmX: 0.5, calmY: 1 };
+let globe = null;
+fx.mount(globeEl, 'dotted-globe', {
+  seed: 7, params: GLOBE,
+  palette: { bg: '#0c1a1e', surface: '#1d3a3d', ink: '#fbf2e2', muted: '#6fa39a', accent: '#ffb23e', accentInk: '#0c1a1e' },
+}).then(c => { globe = c; }).catch(e => console.warn('globe', e));
+
+// ---- lights circling the globe: one per answered question, a ring of twelve for each request that lands.
+// where() repeats dotted-globe's place() for a square host, so the ring circles the globe.
+function where() {
+  const W = globeEl.clientWidth, H = globeEl.clientHeight, S = Math.min(W, H), m = Math.max(48, 0.08 * S);
+  const room = Math.max(S * 0.32, (GLOBE.calmY - 0.12) * H - m);
+  const R = Math.max(S * 0.16, Math.min(GLOBE.size * S * 0.5, room / 2, W / 2 - m));
+  return { x: W / 2, y: m + R, R };
+}
+const placeRing = () => { const g = where(); ring.style.setProperty('--gx', `${g.x}px`); ring.style.setProperty('--gy', `${g.y}px`); };
+placeRing(); addEventListener('resize', placeRing);
+let lit = 0;
+function addLight(from) {
+  const n = lit++, ang = n * 2.399963, R = where().R * 1.14; // golden angle: lights spread evenly however many come
+  const d = document.createElement('span');
+  d.className = 'lamp-dot';
+  const to = `${Math.cos(ang) * R}px ${Math.sin(ang) * R}px`;
+  ring.append(d);
+  if (still || !from) { d.style.translate = to; return; }
+  const box = ring.getBoundingClientRect();
+  d.style.translate = `${from.x - box.left}px ${from.y - box.top}px`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { d.style.translate = to; }));
+}
+const centre = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+function burst(from) {
+  for (let i = 0; i < 12; i++) setTimeout(() => addLight(from), still ? 0 : i * 70);
+  if (globe && !still) { globe.set({ arcs: 0.4 }); setTimeout(() => globe.set({ arcs: GLOBE.arcs }), 4500); }
+}
+
+// ---- a small light rises wherever the hero's ground is tapped (touch screens have no pointer lantern)
+hero.addEventListener('pointerdown', e => {
+  if (still || e.target.closest('button, a, input, label, textarea, select, .survey')) return;
+  const s = document.createElement('span');
+  s.className = 'spark';
+  s.style.left = `${e.clientX}px`; s.style.top = `${e.clientY}px`;
+  document.body.append(s);
+  s.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translate(${Math.random() * 120 - 60}px, ${-60 - Math.random() * 80}px) scale(.6)` }],
+    { duration: 2400, easing: 'ease-out' }).finished.then(() => s.remove());
+});
+
+// ---- "Request an invite" links: the email field calls out with a ring of light and takes the focus
+const email = $('#i-email'), pill = $('.pill-field');
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-focus-invite]')) return;
+  e.preventDefault();
+  email.focus({ preventScroll: true });
+  email.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+  pill.classList.remove('call'); void pill.offsetWidth; pill.classList.add('call');
+});
+$('.invite-form').addEventListener('reset', () => burst(centre(pill))); // system.js resets a form only after a 2xx
+
+// ---- the survey opens from its closed card (or the bar's link): the card grows to fit, the first question rises in
+const card = $('.survey'), intro = $('.survey__intro', card), body = $('#survey-body'), openBtn = $('.survey__open', card);
+function resize(swap) {
+  const h0 = card.offsetHeight;
+  swap();
+  if (!still) card.animate([{ height: `${h0}px` }, { height: `${card.offsetHeight}px` }], { duration: 520, easing: 'cubic-bezier(.2,.7,.2,1)' });
+}
+function openSurvey() {
+  if (card.classList.contains('is-open')) return;
+  resize(() => { intro.hidden = true; body.hidden = false; card.classList.add('is-open'); });
+  openBtn.setAttribute('aria-expanded', 'true');
+  if (!still) body.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 120, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+  $('input, textarea', qs[step]).focus({ preventScroll: true });
+}
+function closeSurvey() {
+  resize(() => { body.hidden = true; intro.hidden = false; card.classList.remove('is-open'); });
+  openBtn.setAttribute('aria-expanded', 'false');
+  openBtn.focus({ preventScroll: true });
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-open-survey]')) return;
+  e.preventDefault();
+  openSurvey();
+  card.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
+});
+$('.survey__close', card).addEventListener('click', closeSurvey);
+card.addEventListener('keydown', e => { if (e.key === 'Escape' && card.classList.contains('is-open')) closeSurvey(); });
+
+// ---- the survey: one question at a time, Back and Next under it; a bar fills for each question answered
+const form = $('.survey-form'), qs = $$('.q', form);
+const back = $('.back', form), next = $('.next', form), send = $('.send', form);
+const count = $('.survey__count .n', card), bars = $$('.survey__dots li', card);
+let step = 0;
+const answered = q => $$('input, textarea', q).every(el => el.type === 'radio' ? $$(`[name="${el.name}"]`, q).some(r => r.checked) : el.checkValidity() && el.value.trim() !== '');
+const ready = () => {
+  next.classList.toggle('ready', !still && answered(qs[step]));
+  qs.forEach((q, k) => bars[k].classList.toggle('lit', answered(q)));
+};
+function go(i, dir = 1) {
+  step = i;
+  qs.forEach((q, k) => q.classList.toggle('is-on', k === i));
+  count.textContent = String(i + 1).padStart(2, '0');
+  back.hidden = i === 0;
+  const last = i === qs.length - 1;
+  next.hidden = last; send.hidden = !last;
+  if (!still) qs[i].animate([{ opacity: 0, transform: `translateX(${24 * dir}px)` }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  ready();
+}
+go(0);
+
+form.addEventListener('change', e => {
+  const opt = e.target.closest('.opt');
+  if (!opt) return;
+  opt.classList.remove('glow'); void opt.offsetWidth; opt.classList.add('glow');
+  const err = $('.q__err', qs[step]); if (err) err.hidden = true;
+  ready();
+});
+form.addEventListener('input', ready);
+
+const lighted = new Set();
+next.addEventListener('click', () => {
+  const q = qs[step];
+  if (!answered(q)) {
+    const radioErr = $('.q__err', q);
+    if (radioErr) { radioErr.hidden = false; $('input', q).focus(); }
+    else {
+      const bad = $$('input', q).filter(el => !el.checkValidity());
+      $$('input', q).forEach(el => { const ok = !bad.includes(el); document.getElementById(el.getAttribute('aria-describedby')).hidden = ok; ok ? el.removeAttribute('aria-invalid') : el.setAttribute('aria-invalid', 'true'); });
+      bad[0].focus();
+    }
+    if (!still) { next.classList.remove('shake'); void next.offsetWidth; next.classList.add('shake'); }
+    return;
+  }
+  if (!lighted.has(step)) { lighted.add(step); addLight(centre(next)); }
+  go(step + 1);
+  $('input, textarea', qs[step]).focus({ preventScroll: true });
+});
+back.addEventListener('click', () => { if (step) { go(step - 1, -1); $('input, textarea', qs[step]).focus({ preventScroll: true }); } });
+// Enter in a text field moves on instead of sending a half-filled survey
+form.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches('input') && step < qs.length - 1) { e.preventDefault(); next.click(); }
+});
+form.addEventListener('reset', () => {
+  burst(centre(send));
+  qs.forEach(q => q.classList.remove('is-on'));
+  $('.survey__nav', form).hidden = true;
+  $('.survey__done', form).hidden = false;
+  bars.forEach(b => b.classList.add('lit'));
+  count.textContent = String(qs.length).padStart(2, '0');
+});
+
+// ---- the bar's hairline lights up under the pointer
+const nav = $('.nav');
+nav.addEventListener('pointermove', e => nav.style.setProperty('--nx', `${(e.clientX / innerWidth * 100).toFixed(1)}%`), { passive: true });
+
+// ---- one button pauses every moving thing (WCAG 2.2.2: motion longer than 5 s can be stopped)
+const toggle = $('.motion-toggle');
+toggle.addEventListener('click', () => {
+  const paused = html.classList.toggle('paused');
+  toggle.setAttribute('aria-pressed', String(paused));
+  toggle.textContent = paused ? 'Play motion' : 'Pause motion';
+  if (globe) paused ? globe.pause() : globe.resume();
+});
+if (still) toggle.hidden = true;
