@@ -95,14 +95,7 @@ document.addEventListener('click', e => {
 $('.survey__close', card).addEventListener('click', closeSurvey);
 card.addEventListener('keydown', e => { if (e.key === 'Escape' && card.classList.contains('is-open')) closeSurvey(); });
 
-// ---- the survey speaks to whoever is answering: a parent who visits, or a son or daughter they visit
-const roleText = $$('[data-parent]', card);
-roleText.forEach(el => { el.dataset.neither = el.textContent; });
-card.addEventListener('change', e => {
-  if (e.target.name === 'role') roleText.forEach(el => { el.textContent = el.dataset[e.target.value]; });
-});
-
-// ---- country fields: type to filter every country (names from the browser), arrows and Enter to pick
+// ---- country field: type to filter every country (names from the browser), arrows and Enter to pick
 const CODES = 'AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW';
 const ALSO = { US: 'usa,us,america,united states of america', GB: 'uk,britain,great britain,england,scotland,wales', AE: 'uae,dubai,emirates', KR: 'korea', NL: 'holland', TR: 'turkey', CZ: 'czech republic', CI: 'ivory coast', MM: 'burma', SZ: 'swaziland', MK: 'macedonia', CD: 'drc', HK: 'hong kong' };
 const fold = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -118,7 +111,7 @@ const findCountries = q => {
 // a typed name or nickname ("uk", "usa", "turkey") that means exactly one country
 const exact = v => { const f = fold(v); return COUNTRIES.find(c => fold(c.name) === f || c.also.includes(f) && f.length > 1); };
 
-$$('#s-home, #s-visit', card).forEach(input => {
+$$('#s-home', card).forEach(input => {
   const list = document.createElement('ul');
   list.id = `${input.id}-list`; list.className = 'combo'; list.setAttribute('role', 'listbox'); list.hidden = true;
   input.after(list);
