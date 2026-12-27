@@ -145,15 +145,7 @@ section.hero.lantern > .stage { min-height: calc(100svh - var(--nav)); display: 
 /* ---- the hero's foot row */
 .hero-foot { display: flex; gap: var(--s-5); align-items: center; min-height: 52px; padding-bottom: 24px; font-size: 13px; color: var(--p-muted); border-top: 1px solid #ffffff12; }
 .hero-foot .link { min-height: 44px; display: inline-flex; align-items: center; }
-.socials { display: flex; gap: 4px; margin-left: auto; }
-.social { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--p-ink); transition: background .2s, color .2s, transform .2s; }
-.social:hover { background: #ffb23e1f; color: var(--p-accent); transform: translateY(-2px); }
-.social:active { transform: scale(.92); }
-.social i { width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
-.ic-instagram { --ic: url(assets/icons/instagram.svg); }
-.ic-x { --ic: url(assets/icons/x.svg); }
-.ic-linkedin { --ic: url(assets/icons/linkedin.svg); }
-.motion-toggle { min-height: 44px; padding: 0 16px; border-radius: 999px; font: 500 13px var(--font-text); color: var(--p-ink);
+.motion-toggle { margin-left: auto; min-height: 44px; padding: 0 16px; border-radius: 999px; font: 500 13px var(--font-text); color: var(--p-ink);
   background: transparent; border: 1px solid #ffffff2a; cursor: pointer; transition: border-color .2s; }
 .motion-toggle:hover { border-color: var(--p-accent); }
 html.paused .gather { animation-play-state: paused; }
