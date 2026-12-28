@@ -11,22 +11,26 @@
 <link rel="stylesheet" href="assets/system.css">
 <style>
 @font-face { font-family: "Fraunces"; src: url(assets/fonts/fraunces-400.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url(assets/fonts/fraunces-400-italic.woff2) format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
 @font-face { font-family: "Figtree"; src: url(assets/fonts/figtree-var.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
 :root { --p-bg: #0c1a1e; --p-surface: #14272c; --p-ink: #fbf2e2; --p-muted: #a8bab5; --p-accent: #ffb23e; --p-accent-ink: #0c1a1e; --p-action: #ffb23e; --p-action-ink: #0c1a1e;
+  --lamp: #ffd08a;
   --font-display: "Fraunces", Georgia, serif; --font-text: "Figtree", system-ui, sans-serif; --display-weight: 400; }
 main { padding: calc(var(--nav) + var(--s-8)) 0 var(--s-9); }
 main h1 { font-size: var(--t-h2); margin: 0 0 var(--s-6); }
 main h2 { font-size: var(--t-card); margin: var(--s-7) 0 var(--s-3); }
 main p, main li { max-width: 62ch; line-height: 1.7; }
-.nav__logo { display: inline-flex; align-items: center; gap: 10px; }
-.nav__logo img { border-radius: 8px; }
 </style>
+<link rel="stylesheet" href="logo.css">
 </head>
 <body>
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="index.html"><img src="favicon.png" alt="" width="28" height="28">Naata</a>
+    <a class="nav__logo" href="index.html" aria-label="Naata, home">
+      <span class="logo-orb" aria-hidden="true"><img class="logo" src="favicon.png" alt="" width="32" height="32"></span>
+      <span class="logo-word" aria-hidden="true"><span>N</span><span>a</span><span>a</span><span>t</span><span>a</span></span>
+    </a>
   </div>
 </header>
 <main id="top">
@@ -35,10 +39,10 @@ main p, main li { max-width: 62ch; line-height: 1.7; }
     <p>This page keeps two things: an email address when someone asks for an invite, and answers when someone takes the survey.</p>
 
     <h2>The invite list</h2>
-    <p>We keep the email address to send one email when invites open. We never sell it, share it or use it for anything else.</p>
+    <p>We keep the email address, and the day you gave it, to send one email when invites open. We never sell it, share it or use it for anything else.</p>
 
     <h2>The survey</h2>
-    <p>The survey is anonymous. It asks for no name and no contact details. With your answers we save only the month, not the time, and nothing about you or your device, so we can't tell whose they are. Please leave names out of anything you write. We keep the answers to learn whether families want what we are building.</p>
+    <p>Your answers are anonymous. With them we save only the month, not the day or time, and nothing about you or your device. If you choose to join the waiting list at the end, your email is sent and saved separately, on the invite list, and nothing saved with it points to your answers. Please leave names out of anything you write. We keep the answers to learn whether families want what we are building.</p>
 
     <h2>Where it is kept</h2>
     <p>In a database run for us by Supabase. Only the Naata team can read it.</p>
@@ -47,7 +51,7 @@ main p, main li { max-width: 62ch; line-height: 1.7; }
     <p>Email addresses are deleted once invites have gone out. Survey answers are kept for up to two years.</p>
 
     <h2>Stopping spam</h2>
-    <p>When you request an invite we keep a scrambled code made from your IP address, so one sender can't flood the list. The address itself is never stored, and the code is deleted once it is a day old and someone else sends a form. The survey keeps no such code.</p>
+    <p>When you request an invite we keep a scrambled code made from your IP address, so one sender can't flood the list. The address itself is never stored, and the code is deleted once it is an hour old and someone else sends a form. The survey keeps no such code.</p>
 
     <h2>What our hosts log</h2>
     <p>Like most websites, the companies that run this one keep their own technical logs. GitHub, which serves the page, and Supabase, which receives the forms, log visits with the IP address and, for Supabase, the approximate location and browser. These logs do not contain your survey answers.</p>

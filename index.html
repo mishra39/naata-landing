@@ -51,6 +51,7 @@
   --mo-light: #ffb23e30;
 }
 </style>
+<link rel="stylesheet" href="logo.css">
 <link rel="stylesheet" href="page.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js','js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -103,13 +104,13 @@
       <aside class="survey" id="survey" aria-labelledby="s-h">
         <div class="survey__head">
           <p class="survey__title" id="s-h">The 1-minute survey</p>
-          <p class="survey__count"><span class="n">01</span> / 09</p>
+          <p class="survey__count"><span class="n">01</span> / 10</p>
           <button class="survey__close" type="button" aria-label="Close the survey"><span aria-hidden="true">&times;</span></button>
         </div>
-        <ol class="survey__dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+        <ol class="survey__dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
         <div class="survey__intro">
-          <p class="survey__pitch">Nine quick questions. Your answers decide what we build first.</p>
-          <p class="survey__anon">This survey is fully anonymous. We don't ask for your name or contact details, and your answers are in no way tied to you.</p>
+          <p class="survey__pitch">A few quick questions. Your answers decide what we build first.</p>
+          <p class="survey__anon">Your answers are anonymous. If you choose to join the waiting list at the end, your email is saved separately and isn't linked to your answers.</p>
           <button class="btn btn--primary survey__open" type="button" data-open-survey aria-expanded="false" aria-controls="survey-body">Take the 1-minute survey</button>
         </div>
         <div class="survey__body" id="survey-body" hidden>
@@ -133,10 +134,20 @@
             <p class="field__error q__err" id="q2-err" hidden>Pick one answer.</p>
           </fieldset>
 
-          <fieldset class="q"><legend>Which country do they come from?</legend>
+          <fieldset class="q" aria-describedby="q3-err"><legend>Which country do they come from?</legend>
             <div class="field"><label for="s-home">Country</label>
               <input id="s-home" name="home_country" autocomplete="off" required aria-describedby="s-home-err">
               <p class="field__error" id="s-home-err" hidden>Pick a country from the list.</p></div>
+            <fieldset class="sub"><legend>What time of year do they usually visit? Pick any.</legend>
+              <div class="opts-2">
+                <label class="opt"><input type="checkbox" name="visit_months" value="jan_mar"> Jan to Mar</label>
+                <label class="opt"><input type="checkbox" name="visit_months" value="apr_jun"> Apr to Jun</label>
+                <label class="opt"><input type="checkbox" name="visit_months" value="jul_sep"> Jul to Sep</label>
+                <label class="opt"><input type="checkbox" name="visit_months" value="oct_dec"> Oct to Dec</label>
+                <label class="opt"><input type="checkbox" name="visit_months" value="varies" data-alone> It varies</label>
+              </div>
+            </fieldset>
+            <p class="field__error q__err" id="q3-err" hidden>Pick at least one time of year.</p>
           </fieldset>
 
           <fieldset class="q" aria-describedby="q4-err"><legend>How long did they stay?</legend>
@@ -146,26 +157,25 @@
             <p class="field__error q__err" id="q4-err" hidden>Pick one answer.</p>
           </fieldset>
 
-          <fieldset class="q" aria-describedby="q5-err"><legend>How did they spend most weekdays?</legend>
-            <label class="opt"><input type="radio" name="weekdays" value="out" required> Out and about</label>
-            <label class="opt"><input type="radio" name="weekdays" value="family"> At home with family</label>
-            <label class="opt"><input type="radio" name="weekdays" value="alone"> At home on their own</label>
-            <label class="opt"><input type="radio" name="weekdays" value="mix"> A mix</label>
-            <label class="opt"><input type="radio" name="weekdays" value="other"> Other</label>
+          <fieldset class="q" aria-describedby="q5-err"><legend>How did they spend most weekdays? Pick any.</legend>
+            <label class="opt"><input type="checkbox" name="weekdays" value="out"> Out and about</label>
+            <label class="opt"><input type="checkbox" name="weekdays" value="family"> At home with family</label>
+            <label class="opt"><input type="checkbox" name="weekdays" value="alone"> At home on their own</label>
+            <label class="opt"><input type="checkbox" name="weekdays" value="other"> Other</label>
             <fieldset class="more" data-when="weekdays=other" hidden disabled>
               <div class="field"><label for="s-weekdays">In a few words (optional)</label>
                 <input id="s-weekdays" name="weekdays_other" maxlength="200" autocomplete="off" data-extra></div>
             </fieldset>
-            <p class="field__error q__err" id="q5-err" hidden>Pick one answer.</p>
+            <p class="field__error q__err" id="q5-err" hidden>Pick at least one answer.</p>
           </fieldset>
 
-          <fieldset class="q" aria-describedby="q6-err"><legend>What was hardest for them?</legend>
-            <label class="opt"><input type="radio" name="hardest" value="long_days" required> Long days with little to do</label>
-            <label class="opt"><input type="radio" name="hardest" value="missing_people"> Missing friends and social life</label>
-            <label class="opt"><input type="radio" name="hardest" value="getting_around"> Getting around</label>
-            <label class="opt"><input type="radio" name="hardest" value="language"> Language</label>
-            <label class="opt"><input type="radio" name="hardest" value="nothing"> Nothing much</label>
-            <p class="field__error q__err" id="q6-err" hidden>Pick one answer.</p>
+          <fieldset class="q" aria-describedby="q6-err"><legend>What was hardest for them? Pick any.</legend>
+            <label class="opt"><input type="checkbox" name="hardest" value="long_days"> Long days with little to do</label>
+            <label class="opt"><input type="checkbox" name="hardest" value="missing_people"> Missing friends and social life</label>
+            <label class="opt"><input type="checkbox" name="hardest" value="getting_around"> Getting around</label>
+            <label class="opt"><input type="checkbox" name="hardest" value="language"> Language</label>
+            <label class="opt"><input type="checkbox" name="hardest" value="nothing" data-alone> Nothing much</label>
+            <p class="field__error q__err" id="q6-err" hidden>Pick at least one answer.</p>
           </fieldset>
 
           <fieldset class="q" aria-describedby="q7-err"><legend>Did those difficulties affect their visits? Pick any.</legend>
@@ -199,7 +209,19 @@
 
           <fieldset class="q"><legend>What would have made their last stay better?</legend>
             <div class="field"><label for="s-better">In your own words (optional)</label>
-              <textarea id="s-better" name="better_stay" rows="4" maxlength="500"></textarea></div>
+              <textarea id="s-better" name="better_stay" rows="4" maxlength="500" data-extra></textarea></div>
+          </fieldset>
+
+          <!-- page.js keeps this step out of the survey's own request: a yes goes to the invite list on its own -->
+          <fieldset class="q"><legend>Would you like to join the waiting list?</legend>
+            <label class="opt"><input type="radio" name="join" value="yes"> Yes</label>
+            <label class="opt"><input type="radio" name="join" value="no"> No thanks</label>
+            <fieldset class="more" data-when="join=yes" hidden disabled>
+              <div class="field"><label for="s-email">Your email</label>
+                <input id="s-email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required aria-describedby="s-email-err">
+                <p class="field__error" id="s-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+              <p class="t-small muted">Saved separately from your answers. One email when your invite is ready.</p>
+            </fieldset>
           </fieldset>
 
           <div class="survey__nav">
@@ -209,10 +231,11 @@
           </div>
           <div class="survey__done" hidden>
             <p class="done__h">Your answers lit a lamp on the globe.</p>
+            <p class="done__join" role="status" hidden></p>
             <a class="btn btn--secondary" href="#i-email" data-focus-invite>Request an invite</a>
           </div>
           <p class="form__status" role="status" data-form-status></p>
-          <p class="t-small muted">Anonymous. Please leave names out of anything you write.</p>
+          <p class="t-small muted">Please leave names out of your answers.</p>
         </form>
         </div>
       </aside>

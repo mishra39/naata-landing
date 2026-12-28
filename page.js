@@ -160,19 +160,20 @@ const count = $('.survey__count .n', card), bars = $$('.survey__dots li', card);
 let step = 0;
 const filled = (el, q) => /radio|checkbox/.test(el.type) ? $$(`[name="${el.name}"]`, q).some(r => r.checked) : 'extra' in el.dataset || el.checkValidity() && el.value.trim() !== '';
 const missing = q => $$('input:enabled, textarea:enabled', q).find(el => !filled(el, q));
+let seen = 0; // the furthest step reached: a bar never fills before its question was shown
 const answered = q => !q.disabled && !missing(q);
-const ended = () => $('[name="last_stay"]:checked', form)?.value === 'not_yet'; // no stay yet: nothing further to ask
+const ended = () => $('[name="last_stay"]:checked', form)?.value === 'not_yet'; // no stay yet: only the waiting list is left to ask
 const ready = () => {
   next.classList.toggle('ready', !still && answered(qs[step]));
-  qs.forEach((q, k) => bars[k].classList.toggle('lit', answered(q)));
+  qs.forEach((q, k) => bars[k].classList.toggle('lit', k <= seen && answered(q)));
 };
-const buttons = () => { const last = step === qs.length - 1 || ended(); next.hidden = last; send.hidden = !last; };
 function go(i, dir = 1) {
-  step = i;
+  step = i; seen = Math.max(seen, i);
   qs.forEach((q, k) => q.classList.toggle('is-on', k === i));
   count.textContent = String(i + 1).padStart(2, '0');
   back.hidden = i === 0;
-  buttons();
+  const last = i === qs.length - 1;
+  next.hidden = last; send.hidden = !last;
   if (!still) qs[i].animate([{ opacity: 0, transform: `translateX(${24 * dir}px)` }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,.7,.2,1)' });
   ready();
 }
@@ -185,8 +186,7 @@ form.addEventListener('change', e => {
   if (e.target.type === 'checkbox' && e.target.checked) $$(`[name="${e.target.name}"]`, form).forEach(o => { if (o !== e.target && ('alone' in o.dataset || 'alone' in e.target.dataset)) o.checked = false; });
   // a follow-up shows, and is sent, only while the answer it belongs to is picked
   $$('.more', form).forEach(m => { const [name, when] = m.dataset.when.split('='); m.hidden = m.disabled = !$$(`[name="${name}"]:checked`, form).some(o => when.split(',').includes(o.value)); });
-  qs.slice(1).forEach(q => { q.disabled = ended(); });
-  buttons();
+  qs.slice(1, -1).forEach(q => { q.disabled = ended(); });
   opt.classList.remove('glow'); void opt.offsetWidth; opt.classList.add('glow');
   const err = $('.q__err', qs[step]); if (err) err.hidden = true;
   ready();
@@ -197,26 +197,44 @@ const lighted = new Set();
 next.addEventListener('click', () => {
   const q = qs[step];
   if (!answered(q)) {
-    const radioErr = $('.q__err', q);
-    if (radioErr) { radioErr.hidden = false; missing(q).focus(); }
-    else {
-      const bad = $$('input', q).filter(el => !el.checkValidity());
-      $$('input', q).forEach(el => { const ok = !bad.includes(el); document.getElementById(el.getAttribute('aria-describedby')).hidden = ok; ok ? el.removeAttribute('aria-invalid') : el.setAttribute('aria-invalid', 'true'); });
-      bad[0].focus();
-    }
+    const bad = $$('input:enabled', q).filter(el => !filled(el, q)), choice = el => /radio|checkbox/.test(el.type), err = $('.q__err', q);
+    if (err) err.hidden = !bad.some(choice);
+    $$('input[aria-describedby]:enabled', q).filter(el => !choice(el)).forEach(el => { const ok = !bad.includes(el); document.getElementById(el.getAttribute('aria-describedby')).hidden = ok; ok ? el.removeAttribute('aria-invalid') : el.setAttribute('aria-invalid', 'true'); });
+    bad[0].focus();
     if (!still) { next.classList.remove('shake'); void next.offsetWidth; next.classList.add('shake'); }
     return;
   }
   if (!lighted.has(step)) { lighted.add(step); addLight(centre(next)); }
-  go(step + 1);
+  go(ended() ? qs.length - 1 : step + 1);
   $('input, textarea', qs[step]).focus({ preventScroll: true });
 });
-back.addEventListener('click', () => { if (step) { go(step - 1, -1); $('input, textarea', qs[step]).focus({ preventScroll: true }); } });
+back.addEventListener('click', () => { if (step) { go(ended() ? 0 : step - 1, -1); $('input, textarea', qs[step]).focus({ preventScroll: true }); } });
 // Enter in a text field moves on instead of sending a half-filled survey
 form.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.matches('input') && !next.hidden) { e.preventDefault(); next.click(); }
 });
+// The waiting list: the survey's request never carries the answer or the email. Once the survey is saved, a yes goes
+// to the invite list as a request of its own, with nothing in it that points back to the answers.
+const joinEmail = $('#s-email'), joined = $('.done__join', form);
+let joining = '';
+form.addEventListener('formdata', e => e.formData.delete('join'));
+form.addEventListener('submit', () => { joining = joinEmail.matches(':enabled') ? joinEmail.value.trim() : ''; });
+async function join(address) {
+  const body = new FormData();
+  body.append('kind', 'invite'); body.append('email', address);
+  joined.hidden = false; joined.textContent = 'Adding you to the waiting list';
+  const ask = $('[data-focus-invite]', form); ask.hidden = true;
+  try {
+    const res = await fetch(form.dataset.endpoint, { method: 'POST', body });
+    if (!res.ok) throw new Error(String(res.status));
+    joined.textContent = "You're on the waiting list. We'll email you when your seat opens.";
+  } catch {
+    joined.textContent = "Your answers are in, but your email wasn't saved. Please try again with Request an invite.";
+    ask.hidden = false; email.value = address;
+  }
+}
 form.addEventListener('reset', () => {
+  if (joining) join(joining);
   burst(centre(send));
   qs.forEach(q => q.classList.remove('is-on'));
   $('.survey__nav', form).hidden = true;

@@ -1,0 +1,24 @@
+/* The Naata mark in the top bar, on every page. It stays still until hovered: then it wiggles, a marigold moon
+   circles it and the letters hop. */
+.nav__logo { font: italic 400 27px/1 var(--font-display); letter-spacing: -0.01em; gap: 12px; }
+.logo-orb { position: relative; display: grid; place-items: center; width: 32px; height: 32px; }
+.nav__logo .logo-orb img { height: 32px; width: 32px; border-radius: 10px; box-shadow: 0 0 0 1px #ffffff1a; transition: box-shadow .3s; }
+/* the moon: a small marigold light on a ring round the mark */
+.logo-orb::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 50% 0, var(--lamp) 0 2.5px, #ffb23e88 3.5px, transparent 5px);
+  opacity: 0; transition: opacity .3s; }
+.nav__logo:hover .logo-orb::after { opacity: 1; animation: orbit 2.4s linear infinite; }
+.nav__logo:hover .logo-orb img { box-shadow: 0 0 0 1px #ffffff1a, 0 0 22px 2px #ffb23e66; }
+.logo-word { display: inline-flex; }
+.logo-word > span { display: inline-block; }
+.nav__logo:hover .logo-orb img { animation: wiggle .7s ease-in-out; }
+.nav__logo:hover .logo-word > span { animation: hop .5s ease-in-out both; }
+.nav__logo:hover .logo-word > span:nth-child(2) { animation-delay: .04s; } .nav__logo:hover .logo-word > span:nth-child(3) { animation-delay: .08s; }
+.nav__logo:hover .logo-word > span:nth-child(4) { animation-delay: .12s; } .nav__logo:hover .logo-word > span:nth-child(5) { animation-delay: .16s; }
+.nav__logo:active .logo-orb img { scale: .9; }
+@keyframes orbit { to { rotate: 360deg; } }
+@keyframes wiggle { 25% { transform: rotate(-12deg) scale(1.08); } 55% { transform: rotate(9deg) scale(1.08); } 80% { transform: rotate(-4deg); } }
+@keyframes hop { 40% { transform: translateY(-5px); color: var(--p-accent); } }
+@media (prefers-reduced-motion: reduce) {
+  .nav__logo:hover .logo-orb::after, .nav__logo:hover .logo-word > span, .nav__logo:hover .logo-orb img { animation: none !important; }
+}
