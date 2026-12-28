@@ -1,6 +1,7 @@
 // Naata teaser: the live globe, the lantern lights that answer each press, and the survey's steps.
 // Sending, field errors and the status lines are system.js's (the kit's form recipe).
 import fx from './assets/effects/fx.js';
+import isEmail from './assets/validator/isEmail.js';
 
 const html = document.documentElement;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -55,6 +56,12 @@ hero.addEventListener('pointerdown', e => {
   s.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translate(${Math.random() * 120 - 60}px, ${-60 - Math.random() * 80}px) scale(.6)` }],
     { duration: 2400, easing: 'ease-out' }).finished.then(() => s.remove());
 });
+
+// ---- both email boxes: the browser's own check lets a@b through, so validator.js checks too, as the endpoint does.
+// Empty is left to `required`. Listening on the way down, so system.js's own input listener sees the new answer.
+document.addEventListener('input', ({ target: el }) => {
+  if (el.type === 'email') el.setCustomValidity(!el.value || isEmail(el.value) ? '' : 'Check your email address.');
+}, true);
 
 // ---- "Request an invite" links: the email field calls out with a ring of light and takes the focus
 const email = $('#i-email'), pill = $('.pill-field');
@@ -229,7 +236,7 @@ async function join(address) {
     joined.textContent = "You're on the waiting list. We'll email you when your seat opens.";
   } catch {
     joined.textContent = "Your answers are in, but your email wasn't saved. Please try again with Request an invite.";
-    ask.hidden = false; email.value = address;
+    ask.hidden = false; email.value = address; email.setCustomValidity('');
   }
 }
 form.addEventListener('reset', () => {

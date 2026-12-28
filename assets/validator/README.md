@@ -1,0 +1,1 @@
+The email check of [validator.js](https://github.com/validatorjs/validator.js) 13.15.35 (MIT, see LICENSE): `es/lib/isEmail.js` and the six files it imports, from the npm package. The only change is `.js` added to the import paths, so browsers can load them. The landing page and `supabase/functions/landing-form` both use this copy.
