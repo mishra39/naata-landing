@@ -158,18 +158,21 @@ const form = $('.survey-form'), qs = $$('.q', form);
 const back = $('.back', form), next = $('.next', form), send = $('.send', form);
 const count = $('.survey__count .n', card), bars = $$('.survey__dots li', card);
 let step = 0;
-const answered = q => $$('input, textarea', q).every(el => el.type === 'radio' ? $$(`[name="${el.name}"]`, q).some(r => r.checked) : el.checkValidity() && el.value.trim() !== '');
+const filled = (el, q) => /radio|checkbox/.test(el.type) ? $$(`[name="${el.name}"]`, q).some(r => r.checked) : 'extra' in el.dataset || el.checkValidity() && el.value.trim() !== '';
+const missing = q => $$('input:enabled, textarea:enabled', q).find(el => !filled(el, q));
+const answered = q => !q.disabled && !missing(q);
+const ended = () => $('[name="last_stay"]:checked', form)?.value === 'not_yet'; // no stay yet: nothing further to ask
 const ready = () => {
   next.classList.toggle('ready', !still && answered(qs[step]));
   qs.forEach((q, k) => bars[k].classList.toggle('lit', answered(q)));
 };
+const buttons = () => { const last = step === qs.length - 1 || ended(); next.hidden = last; send.hidden = !last; };
 function go(i, dir = 1) {
   step = i;
   qs.forEach((q, k) => q.classList.toggle('is-on', k === i));
   count.textContent = String(i + 1).padStart(2, '0');
   back.hidden = i === 0;
-  const last = i === qs.length - 1;
-  next.hidden = last; send.hidden = !last;
+  buttons();
   if (!still) qs[i].animate([{ opacity: 0, transform: `translateX(${24 * dir}px)` }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,.7,.2,1)' });
   ready();
 }
@@ -178,6 +181,12 @@ go(0);
 form.addEventListener('change', e => {
   const opt = e.target.closest('.opt');
   if (!opt) return;
+  // "No", "Nothing yet" and the like can't stand beside the other answers of a pick-any question
+  if (e.target.type === 'checkbox' && e.target.checked) $$(`[name="${e.target.name}"]`, form).forEach(o => { if (o !== e.target && ('alone' in o.dataset || 'alone' in e.target.dataset)) o.checked = false; });
+  // a follow-up shows, and is sent, only while the answer it belongs to is picked
+  $$('.more', form).forEach(m => { const [name, when] = m.dataset.when.split('='); m.hidden = m.disabled = !$$(`[name="${name}"]:checked`, form).some(o => when.split(',').includes(o.value)); });
+  qs.slice(1).forEach(q => { q.disabled = ended(); });
+  buttons();
   opt.classList.remove('glow'); void opt.offsetWidth; opt.classList.add('glow');
   const err = $('.q__err', qs[step]); if (err) err.hidden = true;
   ready();
@@ -189,7 +198,7 @@ next.addEventListener('click', () => {
   const q = qs[step];
   if (!answered(q)) {
     const radioErr = $('.q__err', q);
-    if (radioErr) { radioErr.hidden = false; $('input', q).focus(); }
+    if (radioErr) { radioErr.hidden = false; missing(q).focus(); }
     else {
       const bad = $$('input', q).filter(el => !el.checkValidity());
       $$('input', q).forEach(el => { const ok = !bad.includes(el); document.getElementById(el.getAttribute('aria-describedby')).hidden = ok; ok ? el.removeAttribute('aria-invalid') : el.setAttribute('aria-invalid', 'true'); });
@@ -205,7 +214,7 @@ next.addEventListener('click', () => {
 back.addEventListener('click', () => { if (step) { go(step - 1, -1); $('input, textarea', qs[step]).focus({ preventScroll: true }); } });
 // Enter in a text field moves on instead of sending a half-filled survey
 form.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && e.target.matches('input') && step < qs.length - 1) { e.preventDefault(); next.click(); }
+  if (e.key === 'Enter' && e.target.matches('input') && !next.hidden) { e.preventDefault(); next.click(); }
 });
 form.addEventListener('reset', () => {
   burst(centre(send));

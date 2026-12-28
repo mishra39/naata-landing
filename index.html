@@ -103,58 +103,103 @@
       <aside class="survey" id="survey" aria-labelledby="s-h">
         <div class="survey__head">
           <p class="survey__title" id="s-h">The 1-minute survey</p>
-          <p class="survey__count"><span class="n">01</span> / 06</p>
+          <p class="survey__count"><span class="n">01</span> / 09</p>
           <button class="survey__close" type="button" aria-label="Close the survey"><span aria-hidden="true">&times;</span></button>
         </div>
-        <ol class="survey__dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+        <ol class="survey__dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
         <div class="survey__intro">
-          <p class="survey__pitch">Six quick questions, no name and no email. Your answers decide what we build first.</p>
+          <p class="survey__pitch">Nine quick questions. Your answers decide what we build first.</p>
+          <p class="survey__anon">This survey is fully anonymous. We don't ask for your name or contact details, and your answers are in no way tied to you.</p>
           <button class="btn btn--primary survey__open" type="button" data-open-survey aria-expanded="false" aria-controls="survey-body">Take the 1-minute survey</button>
         </div>
         <div class="survey__body" id="survey-body" hidden>
-        <form class="form survey-form" action="mailto:naatamail@protonmail.com" method="post" enctype="text/plain" data-endpoint="https://lnsmihckoqefmspdvypc.supabase.co/functions/v1/landing-form" data-kind="survey"
+        <form class="form survey-form" method="post" data-endpoint="https://lnsmihckoqefmspdvypc.supabase.co/functions/v1/landing-form" data-kind="survey"
               data-sent="Thank you. Your answers are in." data-failed="Not sent. Please try again in a little while; your words are still here." novalidate>
           <input type="hidden" name="kind" value="survey">
           <div class="trap" aria-hidden="true"><label for="s-site">Website</label><input id="s-site" name="website" tabindex="-1" autocomplete="off"></div>
 
-          <fieldset class="q is-on" aria-describedby="q1-err"><legend>Does close family live far from you?</legend>
-            <label class="opt"><input type="radio" name="family_far" value="another_country" required> In another country</label>
-            <label class="opt"><input type="radio" name="family_far" value="same_country"> In the same country</label>
-            <label class="opt"><input type="radio" name="family_far" value="no"> No</label>
-            <p class="field__error q__err" id="q1-err" hidden>Pick one answer.</p>
-          </fieldset>
-
-          <fieldset class="q" aria-describedby="q2-err"><legend>When did you last spend a few weeks or more with them?</legend>
+          <fieldset class="q is-on" aria-describedby="q1-err"><legend>When did your parents last stay with you abroad?</legend>
             <label class="opt"><input type="radio" name="last_stay" value="past_year" required> In the past year</label>
             <label class="opt"><input type="radio" name="last_stay" value="longer_ago"> Longer ago</label>
             <label class="opt"><input type="radio" name="last_stay" value="not_yet"> Not yet</label>
+            <p class="field__error q__err" id="q1-err" hidden>Pick one answer.</p>
+          </fieldset>
+
+          <fieldset class="q" aria-describedby="q2-err"><legend>How often do they visit?</legend>
+            <label class="opt"><input type="radio" name="visit_often" value="over_yearly" required> More than once a year</label>
+            <label class="opt"><input type="radio" name="visit_often" value="yearly"> About once a year</label>
+            <label class="opt"><input type="radio" name="visit_often" value="few_years"> Every few years</label>
+            <label class="opt"><input type="radio" name="visit_often" value="once"> Only once so far</label>
             <p class="field__error q__err" id="q2-err" hidden>Pick one answer.</p>
           </fieldset>
 
-          <fieldset class="q" aria-describedby="q3-err"><legend>When you're away from home that long, how do most days feel?</legend>
-            <label class="opt"><input type="radio" name="days_feel" value="full" required> Full and happy</label>
-            <label class="opt"><input type="radio" name="days_feel" value="mix"> A mix</label>
-            <label class="opt"><input type="radio" name="days_feel" value="quiet"> Often quiet</label>
-            <p class="field__error q__err" id="q3-err" hidden>Pick one answer.</p>
-          </fieldset>
-
-          <fieldset class="q" aria-describedby="q4-err"><legend>What do you miss most?</legend>
-            <label class="opt"><input type="radio" name="miss_most" value="people" required> Friends and neighbours</label>
-            <label class="opt"><input type="radio" name="miss_most" value="food"> Food</label>
-            <label class="opt"><input type="radio" name="miss_most" value="language"> My language</label>
-            <label class="opt"><input type="radio" name="miss_most" value="routine"> My own routine</label>
-            <p class="field__error q__err" id="q4-err" hidden>Pick one answer.</p>
-          </fieldset>
-
-          <fieldset class="q"><legend>Where is home for you?</legend>
+          <fieldset class="q"><legend>Which country do they come from?</legend>
             <div class="field"><label for="s-home">Country</label>
               <input id="s-home" name="home_country" autocomplete="off" required aria-describedby="s-home-err">
               <p class="field__error" id="s-home-err" hidden>Pick a country from the list.</p></div>
           </fieldset>
 
-          <fieldset class="q"><legend>What makes a place feel like home?</legend>
-            <div class="field"><label for="s-home-feel">In a few words (optional)</label>
-              <textarea id="s-home-feel" name="feels_like_home" rows="4" maxlength="500"></textarea></div>
+          <fieldset class="q" aria-describedby="q4-err"><legend>How long did they stay?</legend>
+            <label class="opt"><input type="radio" name="stay_length" value="under_1m" required> Under a month</label>
+            <label class="opt"><input type="radio" name="stay_length" value="1_3m"> 1 to 3 months</label>
+            <label class="opt"><input type="radio" name="stay_length" value="over_3m"> Over 3 months</label>
+            <p class="field__error q__err" id="q4-err" hidden>Pick one answer.</p>
+          </fieldset>
+
+          <fieldset class="q" aria-describedby="q5-err"><legend>How did they spend most weekdays?</legend>
+            <label class="opt"><input type="radio" name="weekdays" value="out" required> Out and about</label>
+            <label class="opt"><input type="radio" name="weekdays" value="family"> At home with family</label>
+            <label class="opt"><input type="radio" name="weekdays" value="alone"> At home on their own</label>
+            <label class="opt"><input type="radio" name="weekdays" value="mix"> A mix</label>
+            <label class="opt"><input type="radio" name="weekdays" value="other"> Other</label>
+            <fieldset class="more" data-when="weekdays=other" hidden disabled>
+              <div class="field"><label for="s-weekdays">In a few words (optional)</label>
+                <input id="s-weekdays" name="weekdays_other" maxlength="200" autocomplete="off" data-extra></div>
+            </fieldset>
+            <p class="field__error q__err" id="q5-err" hidden>Pick one answer.</p>
+          </fieldset>
+
+          <fieldset class="q" aria-describedby="q6-err"><legend>What was hardest for them?</legend>
+            <label class="opt"><input type="radio" name="hardest" value="long_days" required> Long days with little to do</label>
+            <label class="opt"><input type="radio" name="hardest" value="missing_people"> Missing friends and social life</label>
+            <label class="opt"><input type="radio" name="hardest" value="getting_around"> Getting around</label>
+            <label class="opt"><input type="radio" name="hardest" value="language"> Language</label>
+            <label class="opt"><input type="radio" name="hardest" value="nothing"> Nothing much</label>
+            <p class="field__error q__err" id="q6-err" hidden>Pick one answer.</p>
+          </fieldset>
+
+          <fieldset class="q" aria-describedby="q7-err"><legend>Did those difficulties affect their visits? Pick any.</legend>
+            <label class="opt"><input type="checkbox" name="effects" value="left_early"> They went home early</label>
+            <label class="opt"><input type="checkbox" name="effects" value="visit_less"> They visit less often</label>
+            <label class="opt"><input type="checkbox" name="effects" value="reluctant"> They're reluctant to come again</label>
+            <label class="opt"><input type="checkbox" name="effects" value="no" data-alone> No</label>
+            <p class="field__error q__err" id="q7-err" hidden>Pick at least one answer.</p>
+          </fieldset>
+
+          <fieldset class="q" aria-describedby="q8-err"><legend>What did you do to make their days easier? Pick any.</legend>
+            <div class="opts-2">
+              <label class="opt"><input type="checkbox" name="helped_by" value="time_off"> Took time off work</label>
+              <label class="opt"><input type="checkbox" name="helped_by" value="outings"> Planned outings</label>
+              <label class="opt"><input type="checkbox" name="helped_by" value="asked"> Asked friends or family</label>
+              <label class="opt"><input type="checkbox" name="helped_by" value="searched"> Searched online</label>
+              <label class="opt"><input type="checkbox" name="helped_by" value="nothing" data-alone> Nothing yet</label>
+              <label class="opt"><input type="checkbox" name="helped_by" value="not_needed" data-alone> They didn't need help</label>
+            </div>
+            <fieldset class="more" data-when="helped_by=time_off,outings,asked,searched" hidden disabled><legend>Did it help?</legend>
+              <div class="opts-3">
+                <label class="opt"><input type="radio" name="did_it_help" value="yes" required> Yes</label>
+                <label class="opt"><input type="radio" name="did_it_help" value="partly"> Partly</label>
+                <label class="opt"><input type="radio" name="did_it_help" value="no"> No</label>
+              </div>
+              <div class="field"><label for="s-worked">What worked, or what didn't? (optional)</label>
+                <textarea id="s-worked" name="what_worked" rows="2" maxlength="500" data-extra></textarea></div>
+            </fieldset>
+            <p class="field__error q__err" id="q8-err" hidden>Pick an answer to go on.</p>
+          </fieldset>
+
+          <fieldset class="q"><legend>What would have made their last stay better?</legend>
+            <div class="field"><label for="s-better">In your own words (optional)</label>
+              <textarea id="s-better" name="better_stay" rows="4" maxlength="500"></textarea></div>
           </fieldset>
 
           <div class="survey__nav">
@@ -167,7 +212,7 @@
             <a class="btn btn--secondary" href="#i-email" data-focus-invite>Request an invite</a>
           </div>
           <p class="form__status" role="status" data-form-status></p>
-          <p class="t-small muted">No name or email in the survey.</p>
+          <p class="t-small muted">Anonymous. Please leave names out of anything you write.</p>
         </form>
         </div>
       </aside>

@@ -129,6 +129,13 @@ section.hero.lantern > .stage { min-height: calc(100svh - var(--nav)); display: 
 .q .field input, .q textarea { width: 100%; }
 .q textarea { font: 16px/1.5 var(--font-text); }
 .q__err { margin: 0; }
+.opt input[type="checkbox"] { border-radius: 6px; }
+.opts-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.opts-3 .opt { padding-inline: 12px; gap: 8px; }
+.more textarea { min-height: 72px; }
+.more { border: 0; padding: 0; margin: var(--s-2) 0 0; display: grid; gap: 10px; min-width: 0; }
+.more[hidden] { display: none; }
+.survey__anon { margin: 0; font-size: 14px; color: var(--p-muted); max-width: 40ch; }
 
 .survey__nav { display: flex; gap: var(--s-3); justify-content: space-between; }
 .survey__nav .btn { min-height: 48px; }
