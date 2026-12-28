@@ -212,16 +212,12 @@
               <textarea id="s-better" name="better_stay" rows="4" maxlength="500" data-extra></textarea></div>
           </fieldset>
 
-          <!-- page.js keeps this step out of the survey's own request: a yes goes to the invite list on its own -->
-          <fieldset class="q"><legend>Would you like to join the waiting list?</legend>
-            <label class="opt"><input type="radio" name="join" value="yes"> Yes</label>
-            <label class="opt"><input type="radio" name="join" value="no"> No thanks</label>
-            <fieldset class="more" data-when="join=yes" hidden disabled>
-              <div class="field"><label for="s-email">Your email</label>
-                <input id="s-email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required aria-describedby="s-email-err">
-                <p class="field__error" id="s-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
-              <p class="t-small muted">Saved separately from your answers. One email when your invite is ready.</p>
-            </fieldset>
+          <!-- page.js keeps the email out of the survey's own request (it has no name): it goes to the invite list on its own -->
+          <fieldset class="q"><legend>Thank you, this really helps. Leave your email and we'll save you a spot.</legend>
+            <div class="field"><label for="s-email">Email, to join the waiting list (optional)</label>
+              <input id="s-email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" aria-describedby="s-email-err" data-extra>
+              <p class="field__error" id="s-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+            <p class="t-small muted">Saved separately from your answers. One email when your invite is ready.</p>
           </fieldset>
 
           <div class="survey__nav">

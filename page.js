@@ -213,12 +213,11 @@ back.addEventListener('click', () => { if (step) { go(ended() ? 0 : step - 1, -1
 form.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.matches('input') && !next.hidden) { e.preventDefault(); next.click(); }
 });
-// The waiting list: the survey's request never carries the answer or the email. Once the survey is saved, a yes goes
-// to the invite list as a request of its own, with nothing in it that points back to the answers.
+// The waiting list: the survey's request never carries the email. Once the survey is saved, an email goes to the
+// invite list as a request of its own, with nothing in it that points back to the answers.
 const joinEmail = $('#s-email'), joined = $('.done__join', form);
 let joining = '';
-form.addEventListener('formdata', e => e.formData.delete('join'));
-form.addEventListener('submit', () => { joining = joinEmail.matches(':enabled') ? joinEmail.value.trim() : ''; });
+form.addEventListener('submit', () => { joining = joinEmail.value.trim(); });
 async function join(address) {
   const body = new FormData();
   body.append('kind', 'invite'); body.append('email', address);
